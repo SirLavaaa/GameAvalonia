@@ -1,0 +1,21 @@
+﻿using GameAvalonia.Models;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace GameAvalonia.Data
+{
+    public class GameContext: DbContext
+    {
+        public DbSet<Game> Games { get; set; }
+        public DbSet<Studio> Studios { get; set; }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            optionsBuilder.UseNpgsql("Host=localhost;Port=5432;Username=postgres;Password=postgres;Database=test");
+        }
+    }
+}
